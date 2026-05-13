@@ -1,0 +1,265 @@
+{
+  "name": "Daily Briefing",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9bd093d3-3d65-4411-9f43-70093625307d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=52.23&longitude=21.01&current_weather=true",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "51148e20-14b7-412f-b603-a14be2eadc4f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7b8a469a-9fc3-4b37-bf72-f2dd059f9d9b",
+              "leftValue": "={{ $json.weather }}",
+              "rightValue": 18,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        608,
+        0
+      ],
+      "id": "d323076a-7c36-491a-82ba-3736d7db2e9c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk",
+          "mode": "list",
+          "cachedResultName": "Weather",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Temperature": "={{ $('HTTP Request').item.json.current_weather.temperature }}",
+            "Time": "={{ $('HTTP Request').item.json.current_weather.time }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Temperature",
+              "displayName": "Temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        160
+      ],
+      "id": "790c78fd-f7f5-4baa-be5d-559f2d1ad936",
+      "name": "Save data in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0Skhl383KGkc1iOx",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9bfd29e9-ffc9-49a1-a0b7-e62c4bc11ef9",
+              "name": "weather",
+              "value": "={{ $json.current_weather.temperature }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "e6545b1c-27dc-4743-8a86-1964c0a507e6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fromEmail": "fifachka.ff@gmail.com",
+        "toEmail": "fifachka.ff@gmail.com",
+        "subject": "It's a beautiful day!",
+        "emailFormat": "text",
+        "text": "You are beautiful and the world around you is beautiful too.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        -96
+      ],
+      "id": "2ef67949-63be-4e60-bae1-51f16fb5be1f",
+      "name": "Good weather",
+      "webhookId": "9f41e86a-fe21-40c2-a745-5ee04a4b4815",
+      "credentials": {
+        "smtp": {
+          "id": "d3HKrD7jJK5tOqKz",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Good weather",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save data in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save data in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Good weather": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "lzpRfT1NRzlXl24N",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "38a64a99-8d8b-4bea-b65e-929412c7897b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f550207e8fd41a18015c36ec186e58de2e87969c0d803a53f937819332125c10"
+  },
+  "id": "r1aXQmkWHKJ0TKIk",
+  "tags": []
+}
