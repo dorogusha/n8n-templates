@@ -17,61 +17,30 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1HCfplRP4yc3Zi5srnNLIVOTfzXhMpc4uKRM5kh7un5o",
+          "value": "1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk",
           "mode": "list",
-          "cachedResultName": "Errors",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HCfplRP4yc3Zi5srnNLIVOTfzXhMpc4uKRM5kh7un5o/edit?usp=drivesdk"
+          "cachedResultName": "Weather",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": "gid=0",
+          "value": 100522618,
           "mode": "list",
-          "cachedResultName": "Лист1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HCfplRP4yc3Zi5srnNLIVOTfzXhMpc4uKRM5kh7un5o/edit#gid=0"
+          "cachedResultName": "Errors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zRwvy44oxppJJomxxqZzbbZGvZpuSe13SVYUd-XSoTk/edit#gid=100522618"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Message": "={{ $json.execution.error.message }}",
-            "Workflow ID": "={{ $json.workflow.id }}",
-            "Workflow Name": "={{ $json.workflow.name }}",
-            "Time": "={{ $now }}"
+            "Error": "={{ $json.execution.error.message }}"
           },
-          "matchingColumns": [],
+          "matchingColumns": [
+            "Error"
+          ],
           "schema": [
             {
-              "id": "Time",
-              "displayName": "Time",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Message",
-              "displayName": "Message",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Workflow ID",
-              "displayName": "Workflow ID",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "Workflow Name",
-              "displayName": "Workflow Name",
+              "id": "Error",
+              "displayName": "Error",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -125,7 +94,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "9852c6e0-e0e1-4979-8de5-c8aecedd0f06",
+  "versionId": "b43c8295-02fc-497f-af89-17c9151e0ef0",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f550207e8fd41a18015c36ec186e58de2e87969c0d803a53f937819332125c10"

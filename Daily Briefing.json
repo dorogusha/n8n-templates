@@ -87,8 +87,8 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Temperature": "={{ $('HTTP Request').item.json.current_weather.temperature }}",
-            "Time": "={{ $('HTTP Request').item.json.current_weather.time }}"
+            "Time": "={{ $('HTTP Request').item.json.current_weather.time }}",
+            "Temperature": "={{ $('HTTP Request').item.json.current_weather.temperature }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -99,8 +99,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "Temperature",
@@ -109,8 +108,7 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "canBeUsedToMatch": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -255,7 +253,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "38a64a99-8d8b-4bea-b65e-929412c7897b",
+  "versionId": "4424aabb-b224-447e-b1a2-76f53ed95c3e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f550207e8fd41a18015c36ec186e58de2e87969c0d803a53f937819332125c10"
